@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>TinyLinks — Small links, big possibilities</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">t.</span> TinyLinks</a>
+    <span class="top-note">Simple URL shortener <span class="live-dot"></span></span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">LINKS, WITHOUT THE EXTRA</div>
+      <h1>Small links.<br><span>Big possibilities.</span></h1>
+      <p class="subtitle">Turn long URLs into short, shareable links in seconds. No account needed.</p>
+    </section>
+    <section class="panel create-panel">
+      <div class="panel-heading"><div><div class="section-kicker">GET STARTED</div><h2>Create a short link</h2></div><span class="lock-note">No sign-up required</span></div>
+      <form id="shorten-form">
+        <label for="url">Destination URL</label>
+        <div class="url-input-wrap"><span class="input-icon">↗</span><input id="url" type="url" placeholder="https://example.com/your/very/long/link" required maxlength="2048"></div>
+        <div class="form-grid">
+          <div><label for="alias">Custom alias <span class="optional">OPTIONAL</span></label><div class="alias-wrap"><span id="domain-prefix"></span><input id="alias" maxlength="24" placeholder="my-link"></div></div>
+          <div><label for="expiry">Link expiry</label><select id="expiry"><option value="">Never expires</option><option value="1">After 1 day</option><option value="7">After 7 days</option><option value="30">After 30 days</option><option value="90">After 90 days</option></select></div>
+        </div>
+        <button class="primary-btn" id="submit-btn" type="submit">Shorten URL <span>↗</span></button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+      <div class="result-card" id="result" hidden>
+        <div class="result-top"><span class="success-mark">✓</span><strong>Your link is ready</strong></div>
+        <div class="result-link-row"><a id="short-link" href="#" target="_blank" rel="noopener"></a><button id="copy-btn" class="copy-btn" type="button">Copy</button></div>
+        <p id="expiry-note" class="privacy-note"></p>
+        <div id="qr-area" hidden><img id="qr-image" alt="QR code for your short link"><a id="qr-download" download="tinylinks-qr.png">Download QR</a></div>
+        <button id="qr-btn" class="text-btn" type="button">Show QR code</button>
+      </div>
+    </section>
+    <section class="dashboard-section">
+      <div class="section-title-row"><div><div class="section-kicker">YOUR LINKS</div><h2>Recently created</h2></div><span id="saved-count" class="saved-count">0 links saved</span></div>
+      <div id="links-list" class="links-list"></div>
+    </section>
+    <section class="features">
+      <article class="feature"><div class="feature-icon">↗</div><h3>Short & shareable</h3><p>Make long web addresses easier to share.</p></article>
+      <article class="feature"><div class="feature-icon">⌁</div><h3>Track clicks</h3><p>See how many times your links are opened.</p></article>
+      <article class="feature"><div class="feature-icon">▦</div><h3>QR codes</h3><p>Generate a QR code for any link you create.</p></article>
+    </section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">t.</span> TinyLinks</a><span>Open source · No account required</span></footer>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
